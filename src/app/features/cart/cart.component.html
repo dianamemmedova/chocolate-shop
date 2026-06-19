@@ -1,0 +1,60 @@
+<section class="cart-page">
+  <h1 class="cart-page__title">Səbət</h1>
+
+  <div class="cart-page__empty" *ngIf="cartService.cartItems().length === 0">
+    <p>Səbətiniz boşdur</p>
+    <a routerLink="/menu" class="cart-page__link">Menyuya bax</a>
+  </div>
+
+  <div class="cart-page__content" *ngIf="cartService.cartItems().length > 0">
+    <div class="cart-list">
+      <div class="cart-item" *ngFor="let item of cartService.cartItems()">
+        <img [src]="item.image" [alt]="item.name" class="cart-item__img" />
+
+        <div class="cart-item__info">
+          <h3>{{ item.name }}</h3>
+          <p>{{ item.price.toFixed(2) }} ₼</p>
+        </div>
+
+        <div class="cart-item__qty">
+          <button (click)="decrease(item.id, item.quantity)">−</button>
+          <span>{{ item.quantity }}</span>
+          <button (click)="increase(item.id, item.quantity)">+</button>
+        </div>
+
+        <div class="cart-item__total">
+          {{ (item.price * item.quantity).toFixed(2) }} ₼
+        </div>
+
+        <button class="cart-item__remove" (click)="remove(item.id)" aria-label="Sil">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="cart-summary">
+      <h2>Sifariş Xülasəsi</h2>
+      <div class="cart-summary__row">
+        <span>Cəmi</span>
+        <span>{{ cartService.total().toFixed(2) }} ₼</span>
+      </div>
+      <div class="cart-summary__row">
+        <span>Çatdırılma</span>
+        <span>Pulsuz</span>
+      </div>
+      <div class="cart-summary__total">
+        <span>Yekun</span>
+        <span>{{ cartService.total().toFixed(2) }} ₼</span>
+      </div>
+      <button class="cart-summary__btn" (click)="startCheckout()">Sifarişi Tamamla</button>
+    </div>
+  </div>
+
+  <app-checkout-modal
+  *ngIf="showCheckout()"
+  (closed)="closeCheckout()"
+  (success)="finishCheckout()"
+></app-checkout-modal>
+</section>
