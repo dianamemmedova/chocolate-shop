@@ -1,0 +1,11 @@
+.footer {
+  background: var(--button-bg-dark);
+  padding: 1.5rem;
+  text-align: center;
+
+  &__text {
+    font-size: 0.78rem;
+    color: var(--text-cream);
+    letter-spacing: 0.03em;
+  }
+}
