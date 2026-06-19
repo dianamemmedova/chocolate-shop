@@ -1,0 +1,43 @@
+<div class="modal-overlay" *ngIf="authModal.registerOpen()" (click)="close()">
+  <div class="modal" (click)="$event.stopPropagation()">
+    <button class="modal__close" (click)="close()">✕</button>
+
+    <h2 class="modal__title">Hesab Yarat</h2>
+    <p class="modal__subtitle">Bizə qoşulun</p>
+
+    <div class="modal__row">
+      <div class="modal__field">
+        <label>Ad</label>
+        <input type="text" [(ngModel)]="firstName" placeholder="Aynur" />
+      </div>
+      <div class="modal__field">
+        <label>Soyad</label>
+        <input type="text" [(ngModel)]="lastName" placeholder="Əliyeva" />
+      </div>
+    </div>
+
+    <div class="modal__field">
+      <label>Email</label>
+      <input type="email" [(ngModel)]="email" placeholder="email@example.com" />
+    </div>
+
+    <div class="modal__field">
+      <label>Şifrə</label>
+      <input type="password" [(ngModel)]="password" placeholder="••••••••" />
+    </div>
+
+    <div class="modal__field">
+      <label>Şifrə təkrar</label>
+      <input type="password" [(ngModel)]="confirmPassword" placeholder="••••••••" (keydown.enter)="submit()" />
+    </div>
+
+    <p class="modal__error" *ngIf="error()">{{ error() }}</p>
+
+    <button class="modal__submit" (click)="submit()">Hesab Yarat</button>
+
+    <p class="modal__switch">
+      Artıq hesabınız var?
+      <button (click)="switchToLogin()">Daxil olun</button>
+    </p>
+  </div>
+</div>
