@@ -1,0 +1,60 @@
+<div class="modal-overlay" (click)="close()">
+  <div class="modal" (click)="$event.stopPropagation()">
+    <button class="modal__close" (click)="close()">✕</button>
+
+    <ng-container *ngIf="step() === 'form'">
+      <h2 class="modal__title">Sifarişi Tamamla</h2>
+
+      <div class="modal__type">
+        <button [class.active]="deliveryType() === 'pickup'" (click)="setDeliveryType('pickup')">Özün apar</button>
+        <button [class.active]="deliveryType() === 'delivery'" (click)="setDeliveryType('delivery')">Çatdırılma</button>
+      </div>
+
+      <div class="modal__field">
+        <label>Ad Soyad</label>
+        <input type="text" [(ngModel)]="fullName" placeholder="Aynur Əliyeva" />
+        <span class="modal__field-error" *ngIf="errors()['fullName']">{{ errors()['fullName'] }}</span>
+      </div>
+
+        <div class="modal__field">
+        <label>Telefon</label>
+        <input
+            type="tel"
+            [value]="phone"
+            (input)="onPhoneInput($event)"
+            placeholder="+994 50 806 12 86"
+            maxlength="17"
+        />
+        <span class="modal__field-error" *ngIf="errors()['phone']">{{ errors()['phone'] }}</span>
+        </div>
+
+      <div class="modal__field" *ngIf="deliveryType() === 'delivery'">
+        <label>Çatdırılma Ünvanı</label>
+        <input type="text" [(ngModel)]="address" placeholder="Bakı, Nizami küçəsi 1a" />
+        <span class="modal__field-error" *ngIf="errors()['address']">{{ errors()['address'] }}</span>
+      </div>
+
+      <div class="modal__summary">
+        <div class="modal__summary-row" *ngFor="let item of cartService.cartItems()">
+          <span>{{ item.name }} ×{{ item.quantity }}</span>
+          <span>{{ (item.price * item.quantity).toFixed(2) }} ₼</span>
+        </div>
+        <div class="modal__summary-total">
+          <span>Yekun</span>
+          <span>{{ cartService.total().toFixed(2) }} ₼</span>
+        </div>
+      </div>
+
+      <button class="modal__submit" (click)="submit()">Sifarişi Təsdiqlə</button>
+    </ng-container>
+
+    <ng-container *ngIf="step() === 'success'">
+      <div class="modal__success">
+        <div class="modal__success-icon">✓</div>
+        <h2>Sifarişiniz qəbul edildi!</h2>
+        <p>Tezliklə sizinlə əlaqə saxlayacağıq.</p>
+        <button class="modal__submit" (click)="finish()">Bağla</button>
+      </div>
+    </ng-container>
+  </div>
+</div>
