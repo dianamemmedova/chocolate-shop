@@ -1,0 +1,21 @@
+<section class="menu-page">
+  <div class="menu-page__inner">
+    <h1 class="menu-page__title">Menyu</h1>
+
+    <div class="menu-section" *ngFor="let section of itemsByCategory()">
+      <h2 class="menu-section__title">{{ section.name }}</h2>
+      <p class="menu-section__desc">Bu bölmənin təsviridir.</p>
+
+      <div class="menu-row" *ngFor="let item of section.items">
+        <div class="menu-row__info">
+          <h3>{{ item.name }}</h3>
+          <p>{{ item.description }}</p>
+        </div>
+        <span class="menu-row__price">{{ item.price.toFixed(2) }} ₼</span>
+        <div class="menu-row__image">
+          <img [src]="item.image" [alt]="item.name" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
