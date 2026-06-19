@@ -1,0 +1,68 @@
+import { MenuItem } from '../models/menu-item';
+
+export const MENU_ITEMS: MenuItem[] = [
+  {
+    id: 1,
+    name: 'Klassik Trüfel',
+    description: 'Tünd şokolad qanaş, kakao tozu ilə örtülmüş',
+    price: 8.5,
+    image: 'https://images.unsplash.com/photo-1606312619070-d48b4c652a52?w=500&q=80',
+    category: 'Trüfellər',
+  },
+  {
+    id: 2,
+    name: 'Fındıqlı Trüfel',
+    description: 'Qovrulmuş fındıq ləpəsi ilə hazırlanmış trüfel',
+    price: 9.0,
+    image: 'https://images.unsplash.com/photo-1599599810769-bcde5a160d32?w=500&q=80',
+    category: 'Trüfellər',
+  },
+  {
+    id: 3,
+    name: 'Şokolad Çubuğu',
+    description: 'Fındıq parçaları ilə süd şokoladı çubuğu',
+    price: 12.0,
+    image: 'https://images.unsplash.com/photo-1511381939415-e44015466834?w=500&q=80',
+    category: 'Şokolad Çubuqları',
+  },
+    {
+    id: 4,
+    name: 'Qara Şokolad Çubuğu',
+    description: '70% kakaolu, dəniz duzu ilə',
+    price: 11.5,
+    image: 'https://images.pexels.com/photos/918327/pexels-photo-918327.jpeg?w=500',
+    category: 'Şokolad Çubuqları',
+    },
+  {
+    id: 5,
+    name: 'Şokolad Makaron',
+    description: 'Şokolad krem dolğunlu fransız makaronu',
+    price: 4.5,
+    image: 'https://images.unsplash.com/photo-1558326567-98ae2405596b?w=500&q=80',
+    category: 'Makaronlar',
+  },
+  {
+    id: 6,
+    name: 'Vanil Makaron',
+    description: 'Vanil kremli yumşaq makaron',
+    price: 4.5,
+    image: 'https://images.unsplash.com/photo-1571115177098-24ec42ed204d?w=500&q=80',
+    category: 'Makaronlar',
+  },
+  {
+    id: 7,
+    name: 'Şokolad Çubuğu Şəkər',
+    description: 'Çubuqda batırılmış şokolad şəkər',
+    price: 3.5,
+    image: 'https://images.unsplash.com/photo-1582176604856-e824b4736522?w=500&q=80',
+    category: 'Şəkərlər',
+  },
+  {
+    id: 8,
+    name: 'Karamel Trüfel',
+    description: 'Maye karamel dolğunlu şokolad trüfel',
+    price: 9.5,
+    image: 'https://images.unsplash.com/photo-1481391319762-47dff72954d9?w=500&q=80',
+    category: 'Trüfellər',
+  },
+];
