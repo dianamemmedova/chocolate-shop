@@ -1,0 +1,63 @@
+<section class="order-page">
+
+  <div class="order-page__banner">
+    <img src="https://images.unsplash.com/photo-1481391319762-47dff72954d9?w=1900&q=80" alt="Şokolad" />
+  </div>
+
+  <div class="order-page__inner">
+    <h1 class="order-page__title">Onlayn Sifariş</h1>
+    <p class="order-page__desc">Onlayn sifariş verə bilərsiniz! Menyumuza baxın və sifariş etmək istədiyinizi seçin.</p>
+
+    <div class="order-page__status">
+      <span class="dot"></span> Sifarişlər qəbul olunur
+    </div>
+
+    <div class="order-page__type">
+      <button [class.active]="orderType() === 'pickup'" (click)="setOrderType('pickup')">Özün apar</button>
+      <button [class.active]="orderType() === 'delivery'" (click)="setOrderType('delivery')">Çatdırılma</button>
+    </div>
+
+    <div class="order-page__meta" *ngIf="orderType() === 'pickup'">
+      <span>🕒 Hazırlanma vaxtı: 30 dəq-ə qədər. <a href="#">Dəyiş</a></span>
+      <span>📍 Ünvan: Bakı, Nizami küçəsi 1a</span>
+    </div>
+    <div class="order-page__meta" *ngIf="orderType() === 'delivery'">
+      <span>🕒 Çatdırılma vaxtı: 45 dəq-ə qədər. <a href="#">Dəyiş</a></span>
+      <span>📍 Çatdırılma ünvanınızı daxil edin</span>
+    </div>
+
+    <div class="order-page__tabs-sticky">
+      <button
+        *ngFor="let cat of categories()"
+        class="order-page__tab"
+        [class.active]="activeCategory() === cat"
+        (click)="setCategory(cat)"
+      >
+        {{ cat }}
+      </button>
+    </div>
+
+    <h2 class="order-page__menu-title">Menyu</h2>
+
+    <div class="menu-section" *ngFor="let section of itemsByCategory()" [id]="'cat-' + section.name">
+      <h3 class="menu-section__title">{{ section.name }}</h3>
+      <p class="menu-section__desc">Bu bölmənin təsviridir.</p>
+
+      <div class="menu-section__grid">
+        <div class="menu-product" *ngFor="let item of section.items" (click)="addToCart(item, $event)">
+          <div class="menu-product__image">
+            <img [src]="item.image" [alt]="item.name" />
+          </div>
+          <div class="menu-product__body">
+            <h4>{{ item.name }}</h4>
+            <p>{{ item.description }}</p>
+            <span class="menu-product__price" [class.added]="isAdded(item.id)">
+              {{ isAdded(item.id) ? '✓ Əlavə edildi' : (item.price.toFixed(2) + ' ₼') }}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
